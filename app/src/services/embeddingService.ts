@@ -1,5 +1,6 @@
 import { z } from "zod";
 import {
+    openRouterAttributionHeaders,
     openRouterEmbeddingDimensions,
     openRouterEmbeddingModel,
 } from "../domain/integration";
@@ -65,6 +66,7 @@ export const createOpenRouterEmbeddings = async (
         response = await fetcher("https://openrouter.ai/api/v1/embeddings", {
             method: "POST",
             headers: {
+                ...openRouterAttributionHeaders,
                 authorization: `Bearer ${apiKey}`,
                 "content-type": "application/json",
             },

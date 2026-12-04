@@ -11,6 +11,15 @@ export const openRouterEmbeddingDimensions = 1536 as const;
 // GET https://openrouter.ai/api/v1/models で実在と画像入力対応を確認した ID のみを既定にできる。
 export const openRouterDefaultChatModel = "google/gemini-3.7-flash" as const;
 
+// OpenRouter の App Attribution 用ヘッダー。
+// dashboard / rankings へ Inventia として集計され、HTTP-Referer から favicon も参照される。
+export const openRouterAppUrl = "https://inventia.nikomaru.dev" as const;
+export const openRouterAppTitle = "Inventia" as const;
+export const openRouterAttributionHeaders = {
+    "HTTP-Referer": openRouterAppUrl,
+    "X-Title": openRouterAppTitle,
+} as const;
+
 export const openRouterApiKeySchema = z
     .string()
     .min(1, "API key を入力してください。")

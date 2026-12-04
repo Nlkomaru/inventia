@@ -2,6 +2,7 @@ import { createOpenRouter } from "@openrouter/ai-sdk-provider";
 import { generateText, Output, stepCountIs, type ToolSet } from "ai";
 import type { CategoryDto } from "../domain/category";
 import { newId } from "../domain/id";
+import { openRouterAttributionHeaders } from "../domain/integration";
 import { normalizeContentAmount } from "../domain/price";
 import {
     decodeReceiptCursor,
@@ -737,7 +738,11 @@ export const parseReceipt = async (
             throw new ReceiptParseFailure(parseFailureMessages.imageMissing);
         }
         const bytes = new Uint8Array(await object.arrayBuffer());
-        const openrouter = createOpenRouter({ apiKey, fetch: fetcher });
+        const openrouter = createOpenRouter({
+            apiKey,
+            fetch: fetcher,
+            headers: openRouterAttributionHeaders,
+        });
         // カテゴリは tool で辿らせず指示へ載せる。`list_categories` は 1 階層ずつ
         // 返すため、木を辿るだけで往復上限を使い切って明細が返らなくなる。
         // 保存時の ID 解決にも同じ一覧を使う

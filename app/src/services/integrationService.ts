@@ -6,6 +6,7 @@ import {
     type OpenRouterUsageByModel,
     type OpenRouterUsageSummary,
     openRouterApiKeySchema,
+    openRouterAttributionHeaders,
     openRouterChatModelSchema,
     openRouterDefaultChatModel,
     openRouterEmbeddingDimensions,
@@ -358,6 +359,7 @@ export const listOpenRouterVisionModels = async (
     try {
         const response = await fetcher("https://openrouter.ai/api/v1/models", {
             headers: {
+                ...openRouterAttributionHeaders,
                 accept: "application/json",
                 ...(apiKey ? { authorization: `Bearer ${apiKey}` } : {}),
             },
@@ -447,6 +449,7 @@ const fetchOpenRouterJson = async (
     try {
         response = await fetcher(url, {
             headers: {
+                ...openRouterAttributionHeaders,
                 accept: "application/json",
                 authorization: `Bearer ${managementKey}`,
             },
