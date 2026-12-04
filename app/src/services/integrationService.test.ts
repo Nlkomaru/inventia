@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
+import { openRouterAttributionHeaders } from "../domain/integration";
 import {
     getOpenRouterUsage,
     type IntegrationServiceError,
+    listOpenRouterVisionModels,
 } from "./integrationService";
 
 describe("OpenRouter usage", () => {
@@ -15,6 +17,7 @@ describe("OpenRouter usage", () => {
             async (input, init) => {
                 requests.push(String(input));
                 expect(init?.headers).toMatchObject({
+                    ...openRouterAttributionHeaders,
                     authorization: "Bearer management-key",
                 });
                 return Response.json({
@@ -102,5 +105,42 @@ describe("OpenRouter usage", () => {
             code: "INTEGRATION_MANAGEMENT_KEY_UNAVAILABLE",
             status: 503,
         } satisfies Partial<IntegrationServiceError>);
+    });
+});
+
+describe("OpenRouter model list", () => {
+    it("sends attribution headers when fetching models", async () => {
+        const requests: Array<{
+            url: string;
+            headers: HeadersInit | undefined;
+        }> = [];
+        const result = await listOpenRouterVisionModels(
+            {} as D1Database,
+            "invalid-key",
+            async (input, init) => {
+                requests.push({ url: String(input), headers: init?.headers });
+                return Response.json({
+                    data: [
+                        {
+                            id: "google/gemini-3.7-flash",
+                            name: "Gemini 3.7 Flash",
+                            architecture: {
+                                input_modalities: ["text", "image"],
+                            },
+                        },
+                    ],
+                });
+            },
+        );
+
+        expect(requests).toHaveLength(1);
+        expect(requests[0]?.url).toBe("https://openrouter.ai/api/v1/models");
+        expect(requests[0]?.headers).toMatchObject({
+            ...openRouterAttributionHeaders,
+            accept: "application/json",
+        });
+        expect(result.models).toEqual([
+            { id: "google/gemini-3.7-flash", name: "Gemini 3.7 Flash" },
+        ]);
     });
 });
