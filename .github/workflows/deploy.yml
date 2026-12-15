@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     name: Check
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: pnpm/action-setup@v4
         name: Install pnpm
@@ -46,7 +46,7 @@ jobs:
     runs-on: ubuntu-latest
     name: Deploy App and Storybook
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Load Production Secrets
         uses: nlkomaru/secret-manager@main
