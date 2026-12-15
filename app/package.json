@@ -40,7 +40,7 @@
 		"clsx": "^2.1.1",
 		"date-fns": "^4.4.0",
 		"drizzle-orm": "^0.45.4",
-		"hono": "^4.13.20",
+		"hono": "^5.0.1",
 		"hono-rate-limiter": "^0.5.4",
 		"jotai": "^2.20.3",
 		"lucide-react": "^1.77.0",
