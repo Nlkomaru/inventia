@@ -9,10 +9,10 @@ packages:
 # react-start を上げて型が合わなくなったときは、この 2 つを同時に上げること
 catalog:
   vite: npm:@voidzero-dev/vite-plus-core@8.3.8001
-  '@tanstack/react-router': 1.170.46
+  '@tanstack/react-router': 1.171.0
 
 overrides:
-  '@tanstack/react-router': 1.170.46
+  '@tanstack/react-router': 1.171.0
 
 allowBuilds:
   esbuild: true
