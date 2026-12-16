@@ -9,10 +9,7 @@ export interface NavItem {
 
 /** サイドバーの区分名。パンくずの先頭の段にも使うため union で固定する。 */
 export type NavigationGroupTitle =
-    | "在庫管理"
-    | "価格"
-    | "マスタ"
-    | "連携・設定";
+    "在庫管理" | "価格" | "マスタ" | "連携・設定";
 
 export interface NavGroup {
     title: NavigationGroupTitle;

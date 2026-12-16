@@ -188,8 +188,7 @@ export const parseReviewQuantity = (value: string): number | null => {
 };
 
 export type ReviewPriceParseResult =
-    | { ok: true; value: number | null }
-    | { ok: false };
+    { ok: true; value: number | null } | { ok: false };
 
 /** 空欄は「金額なし」(null)。0 は 0 円として通す。 */
 export const parseReviewPrice = (value: string): ReviewPriceParseResult => {

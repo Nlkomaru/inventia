@@ -97,8 +97,7 @@ export interface FefoAllocationResult {
 }
 
 export type TotalStocktakeTarget =
-    | { resolved: true; expiryDate: string | null }
-    | { resolved: false };
+    { resolved: true; expiryDate: string | null } | { resolved: false };
 
 // 期限なしロットは常に最後に扱うため、比較用に固定の順位を与える
 const expiryRank = (expiryDate: string | null): number =>
