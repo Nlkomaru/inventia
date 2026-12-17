@@ -45,7 +45,7 @@
 		"jotai": "^2.20.3",
 		"lucide-react": "^1.91.0",
 		"react": "^19.3.1",
-		"react-day-picker": "^10.0.2",
+		"react-day-picker": "^10.0.3",
 		"react-dom": "^19.3.1",
 		"react-dropzone": "^20.2.2",
 		"shadcn": "^4.24.1",
