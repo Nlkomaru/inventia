@@ -21,7 +21,7 @@ importers:
     dependencies:
       '@base-ui/react':
         specifier: ^1.9.0
-        version: 1.9.0(@date-fns/tz@1.5.0)(@types/react@19.3.3)(date-fns@4.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 1.9.0(@date-fns/tz@1.5.0)(@types/react@19.3.4)(date-fns@4.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@cfworker/json-schema':
         specifier: ^4.1.8
         version: 4.1.8
@@ -54,10 +54,10 @@ importers:
         version: 4.3.5(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(typescript@7.0.2)(yaml@2.9.1))
       '@tanstack/react-devtools':
         specifier: latest
-        version: 0.10.15(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(csstype@3.2.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 0.10.15(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(csstype@3.2.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@tanstack/react-query':
         specifier: ^5.108.7
-        version: 5.108.7(@types/react@19.3.3)(react@19.3.1)
+        version: 5.108.7(@types/react@19.3.4)(react@19.3.1)
       '@tanstack/react-router':
         specifier: 1.171.0
         version: 1.171.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -66,7 +66,7 @@ importers:
         version: 1.167.5(@tanstack/react-router@1.171.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@tanstack/router-core@1.172.0)(csstype@3.2.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@tanstack/react-router-ssr-query':
         specifier: ^1.167.3
-        version: 1.167.3(@tanstack/query-core@5.108.7)(@tanstack/react-query@5.108.7(@types/react@19.3.3)(react@19.3.1))(@tanstack/react-router@1.171.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@tanstack/router-core@1.172.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 1.167.3(@tanstack/query-core@5.108.7)(@tanstack/react-query@5.108.7(@types/react@19.3.4)(react@19.3.1))(@tanstack/react-router@1.171.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@tanstack/router-core@1.172.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@tanstack/react-start':
         specifier: latest
         version: 1.170.1(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(typescript@7.0.2)(yaml@2.9.1))(esbuild@0.28.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.2.19)(supports-color@10.2.2)
@@ -96,22 +96,22 @@ importers:
         version: 0.5.4(hono@5.0.3)
       jotai:
         specifier: ^3.1.0
-        version: 3.1.0(@types/react@19.3.3)(react@19.3.1)
+        version: 3.1.0(@types/react@19.3.4)(react@19.3.1)
       lucide-react:
         specifier: ^1.91.0
-        version: 1.91.0(@types/react@19.3.3)(react@19.3.1)
+        version: 1.91.0(@types/react@19.3.4)(react@19.3.1)
       react:
         specifier: ^19.3.1
         version: 19.3.1
       react-day-picker:
         specifier: ^10.0.3
-        version: 10.0.3(@types/react@19.3.3)(react@19.3.1)
+        version: 10.0.3(@types/react@19.3.4)(react@19.3.1)
       react-dom:
         specifier: ^19.3.1
         version: 19.3.1(react@19.3.1)
       react-dropzone:
-        specifier: ^20.2.2
-        version: 20.2.2(@types/react@19.3.3)(react@19.3.1)
+        specifier: ^20.2.3
+        version: 20.2.3(@types/react@19.3.4)(react@19.3.1)
       shadcn:
         specifier: ^4.24.1
         version: 4.24.1(supports-color@10.2.2)
@@ -145,7 +145,7 @@ importers:
         version: 0.8.7(@emnapi/core@2.0.0-beta.2)(@emnapi/runtime@2.0.0-beta.2)(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(typescript@7.0.2)(yaml@2.9.1))
       '@tanstack/react-query-devtools':
         specifier: ^5.108.7
-        version: 5.108.7(@tanstack/react-query@5.108.7(@types/react@19.3.3)(react@19.3.1))(@types/react@19.3.3)(react@19.3.1)
+        version: 5.108.7(@tanstack/react-query@5.108.7(@types/react@19.3.4)(react@19.3.1))(@types/react@19.3.4)(react@19.3.1)
       '@tanstack/router-cli':
         specifier: ^1.168.2
         version: 1.168.2(supports-color@10.2.2)
@@ -153,11 +153,11 @@ importers:
         specifier: ^26.6.12
         version: 26.6.12
       '@types/react':
-        specifier: ^19.3.3
-        version: 19.3.3
+        specifier: ^19.3.4
+        version: 19.3.4
       '@types/react-dom':
         specifier: ^19.3.0
-        version: 19.3.0(@types/react@19.3.3)
+        version: 19.3.0(@types/react@19.3.4)
       '@vitejs/plugin-react':
         specifier: ^6.3.1
         version: 6.3.1(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(typescript@7.0.2)(yaml@2.9.1))
@@ -194,13 +194,13 @@ importers:
     devDependencies:
       '@storybook/addon-a11y':
         specifier: ^11.0.5
-        version: 11.0.5(storybook@11.0.5(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1))
+        version: 11.0.5(storybook@11.0.5(@types/react@19.3.4)(prettier@3.10.1)(react@19.3.1))
       '@storybook/addon-docs':
         specifier: ^11.0.5
-        version: 11.0.5(@types/react@19.3.3)(storybook@11.0.5(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1))
+        version: 11.0.5(@types/react@19.3.4)(storybook@11.0.5(@types/react@19.3.4)(prettier@3.10.1)(react@19.3.1))
       '@storybook/react-vite':
         specifier: ^11.0.5
-        version: 11.0.5(@joshwooding/vite-plugin-react-docgen-typescript@0.7.0(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(typescript@7.0.2)(yaml@2.9.1))(typescript@7.0.2))(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(typescript@7.0.2)(yaml@2.9.1))(react-docgen-typescript@2.4.0(typescript@7.0.2))(react-docgen@8.0.4(supports-color@10.2.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@11.0.5(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1))(typescript@7.0.2)
+        version: 11.0.5(@joshwooding/vite-plugin-react-docgen-typescript@0.7.0(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(typescript@7.0.2)(yaml@2.9.1))(typescript@7.0.2))(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(typescript@7.0.2)(yaml@2.9.1))(react-docgen-typescript@2.4.0(typescript@7.0.2))(react-docgen@8.0.4(supports-color@10.2.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@11.0.5(@types/react@19.3.4)(prettier@3.10.1)(react@19.3.1))(typescript@7.0.2)
       '@tailwindcss/vite':
         specifier: ^4.3.5
         version: 4.3.5(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(typescript@7.0.2)(yaml@2.9.1))
@@ -208,17 +208,17 @@ importers:
         specifier: 1.171.0
         version: 1.171.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@types/react':
-        specifier: ^19.3.3
-        version: 19.3.3
+        specifier: ^19.3.4
+        version: 19.3.4
       '@types/react-dom':
         specifier: ^19.3.0
-        version: 19.3.0(@types/react@19.3.3)
+        version: 19.3.0(@types/react@19.3.4)
       '@vitejs/plugin-react':
         specifier: ^6.3.1
         version: 6.3.1(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(typescript@7.0.2)(yaml@2.9.1))
       storybook:
         specifier: ^11.0.5
-        version: 11.0.5(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1)
+        version: 11.0.5(@types/react@19.3.4)(prettier@3.10.1)(react@19.3.1)
       tailwindcss:
         specifier: ^4.3.5
         version: 4.3.5
@@ -3149,8 +3149,8 @@ packages:
     peerDependencies:
       '@types/react': ^19.3.0
 
-  '@types/react@19.3.3':
-    resolution: {integrity: sha512-K8uWpJc4teiuOPdiP1umjeA9rGMgVPiXuoL66fcS1QlwBT1WMqY8PORmub9FadopIs+RCW6siYEs7Lpq+vDlog==}
+  '@types/react@19.3.4':
+    resolution: {integrity: sha512-T+yZThgNTZ3fbdj82vUZZMO8JtHd6YiHXHhd65LkIyi8wrWmc3rMXgQsFM0M7AqNqkr+A0Yvvg9+Do6MlK5GbA==}
 
   '@types/resolve@1.20.6':
     resolution: {integrity: sha512-A4STmOXPhMUtHH+S6ymgE2GiBSMqf4oTvcQZMcHzokuTLVYzXTB8ttjcgxOVaAp2lGwEdzZ0J+cRbbeevQj1UQ==}
@@ -4940,8 +4940,8 @@ packages:
     peerDependencies:
       react: ^19.3.1
 
-  react-dropzone@20.2.2:
-    resolution: {integrity: sha512-Mr5Chk/vtCe0e3LeNMrpq2GDHrl/aNCQrmAfw1kzpJaBt6nMYvyzpFjIt2lUGGOjKpzt9Az9C9YaPyOMBdQFAw==}
+  react-dropzone@20.2.3:
+    resolution: {integrity: sha512-FjjKccxEb43zRIgfjeYS7EAhz2FzRXZmql4ypBTSqb3uxW30QaCYCCtjAyYNbRBxCHBtf7lGeoBaunKC7pV+0g==}
     engines: {node: '>= 22'}
     peerDependencies:
       '@types/react': '*'
@@ -5940,10 +5940,10 @@ snapshots:
       '@babel/helper-string-parser': 7.29.7
       '@babel/helper-validator-identifier': 7.29.7
 
-  '@base-ui/react@1.9.0(@date-fns/tz@1.5.0)(@types/react@19.3.3)(date-fns@4.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@base-ui/react@1.9.0(@date-fns/tz@1.5.0)(@types/react@19.3.4)(date-fns@4.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@babel/runtime': 8.1.3
-      '@base-ui/utils': 0.5.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@base-ui/utils': 0.5.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@floating-ui/react-dom': 2.1.9(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@floating-ui/utils': 0.2.12
       react: 19.3.1
@@ -5951,10 +5951,10 @@ snapshots:
       use-sync-external-store: 1.7.0(react@19.3.1)
     optionalDependencies:
       '@date-fns/tz': 1.5.0
-      '@types/react': 19.3.3
+      '@types/react': 19.3.4
       date-fns: 4.4.0
 
-  '@base-ui/utils@0.5.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@base-ui/utils@0.5.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@babel/runtime': 8.1.3
       '@floating-ui/utils': 0.2.12
@@ -5963,7 +5963,7 @@ snapshots:
       reselect: 5.3.0
       use-sync-external-store: 1.7.0(react@19.3.1)
     optionalDependencies:
-      '@types/react': 19.3.3
+      '@types/react': 19.3.4
 
   '@biomejs/biome@2.6.11':
     optionalDependencies:
@@ -6819,10 +6819,10 @@ snapshots:
       '@solid-primitives/utils': 6.4.1(solid-js@1.9.20)
       solid-js: 1.9.20
 
-  '@mdx-js/react@3.1.1(@types/react@19.3.3)(react@19.3.1)':
+  '@mdx-js/react@3.1.1(@types/react@19.3.4)(react@19.3.1)':
     dependencies:
       '@types/mdx': 2.0.14
-      '@types/react': 19.3.3
+      '@types/react': 19.3.4
       react: 19.3.1
 
   '@modelcontextprotocol/core@2.4.0':
@@ -7428,25 +7428,25 @@ snapshots:
 
   '@standard-schema/spec@1.1.0': {}
 
-  '@storybook/addon-a11y@11.0.5(storybook@11.0.5(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1))':
+  '@storybook/addon-a11y@11.0.5(storybook@11.0.5(@types/react@19.3.4)(prettier@3.10.1)(react@19.3.1))':
     dependencies:
       axe-core: 4.14.1
-      storybook: 11.0.5(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1)
+      storybook: 11.0.5(@types/react@19.3.4)(prettier@3.10.1)(react@19.3.1)
 
-  '@storybook/addon-docs@11.0.5(@types/react@19.3.3)(storybook@11.0.5(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1))':
+  '@storybook/addon-docs@11.0.5(@types/react@19.3.4)(storybook@11.0.5(@types/react@19.3.4)(prettier@3.10.1)(react@19.3.1))':
     dependencies:
-      '@mdx-js/react': 3.1.1(@types/react@19.3.3)(react@19.3.1)
+      '@mdx-js/react': 3.1.1(@types/react@19.3.4)(react@19.3.1)
       '@storybook/icons': 2.2.0(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
-      storybook: 11.0.5(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1)
+      storybook: 11.0.5(@types/react@19.3.4)(prettier@3.10.1)(react@19.3.1)
       unplugin: 2.3.11
     optionalDependencies:
-      '@types/react': 19.3.3
+      '@types/react': 19.3.4
 
-  '@storybook/builder-vite@11.0.5(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(typescript@7.0.2)(yaml@2.9.1))(storybook@11.0.5(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1))':
+  '@storybook/builder-vite@11.0.5(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(typescript@7.0.2)(yaml@2.9.1))(storybook@11.0.5(@types/react@19.3.4)(prettier@3.10.1)(react@19.3.1))':
     dependencies:
-      storybook: 11.0.5(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1)
+      storybook: 11.0.5(@types/react@19.3.4)(prettier@3.10.1)(react@19.3.1)
       vite: '@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(typescript@7.0.2)(yaml@2.9.1)'
 
   '@storybook/global@5.0.0': {}
@@ -7455,13 +7455,13 @@ snapshots:
     dependencies:
       react: 19.3.1
 
-  '@storybook/react-vite@11.0.5(@joshwooding/vite-plugin-react-docgen-typescript@0.7.0(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(typescript@7.0.2)(yaml@2.9.1))(typescript@7.0.2))(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(typescript@7.0.2)(yaml@2.9.1))(react-docgen-typescript@2.4.0(typescript@7.0.2))(react-docgen@8.0.4(supports-color@10.2.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@11.0.5(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1))(typescript@7.0.2)':
+  '@storybook/react-vite@11.0.5(@joshwooding/vite-plugin-react-docgen-typescript@0.7.0(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(typescript@7.0.2)(yaml@2.9.1))(typescript@7.0.2))(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(typescript@7.0.2)(yaml@2.9.1))(react-docgen-typescript@2.4.0(typescript@7.0.2))(react-docgen@8.0.4(supports-color@10.2.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@11.0.5(@types/react@19.3.4)(prettier@3.10.1)(react@19.3.1))(typescript@7.0.2)':
     dependencies:
-      '@storybook/builder-vite': 11.0.5(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(typescript@7.0.2)(yaml@2.9.1))(storybook@11.0.5(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1))
-      '@storybook/react': 11.0.5(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-docgen-typescript@2.4.0(typescript@7.0.2))(react-docgen@8.0.4(supports-color@10.2.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@11.0.5(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1))(typescript@7.0.2)
+      '@storybook/builder-vite': 11.0.5(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(typescript@7.0.2)(yaml@2.9.1))(storybook@11.0.5(@types/react@19.3.4)(prettier@3.10.1)(react@19.3.1))
+      '@storybook/react': 11.0.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-docgen-typescript@2.4.0(typescript@7.0.2))(react-docgen@8.0.4(supports-color@10.2.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@11.0.5(@types/react@19.3.4)(prettier@3.10.1)(react@19.3.1))(typescript@7.0.2)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
-      storybook: 11.0.5(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1)
+      storybook: 11.0.5(@types/react@19.3.4)(prettier@3.10.1)(react@19.3.1)
       typescript: 7.0.2
       vite: '@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(typescript@7.0.2)(yaml@2.9.1)'
     optionalDependencies:
@@ -7472,15 +7472,15 @@ snapshots:
       - '@types/react'
       - '@types/react-dom'
 
-  '@storybook/react@11.0.5(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-docgen-typescript@2.4.0(typescript@7.0.2))(react-docgen@8.0.4(supports-color@10.2.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@11.0.5(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1))(typescript@7.0.2)':
+  '@storybook/react@11.0.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-docgen-typescript@2.4.0(typescript@7.0.2))(react-docgen@8.0.4(supports-color@10.2.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@11.0.5(@types/react@19.3.4)(prettier@3.10.1)(react@19.3.1))(typescript@7.0.2)':
     dependencies:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
-      storybook: 11.0.5(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1)
+      storybook: 11.0.5(@types/react@19.3.4)(prettier@3.10.1)(react@19.3.1)
       typescript: 7.0.2
     optionalDependencies:
-      '@types/react': 19.3.3
-      '@types/react-dom': 19.3.0(@types/react@19.3.3)
+      '@types/react': 19.3.4
+      '@types/react-dom': 19.3.0(@types/react@19.3.4)
       react-docgen: 8.0.4(supports-color@10.2.2)
       react-docgen-typescript: 2.4.0(typescript@7.0.2)
 
@@ -7628,11 +7628,11 @@ snapshots:
       solid-transition-group: 0.2.3(solid-js@1.9.20)
       superjson: 2.2.7
 
-  '@tanstack/react-devtools@0.10.15(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(csstype@3.2.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@tanstack/react-devtools@0.10.15(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(csstype@3.2.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@tanstack/devtools': 0.17.0(csstype@3.2.4)
-      '@types/react': 19.3.3
-      '@types/react-dom': 19.3.0(@types/react@19.3.3)
+      '@types/react': 19.3.4
+      '@types/react-dom': 19.3.0(@types/react@19.3.4)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
     transitivePeerDependencies:
@@ -7640,20 +7640,20 @@ snapshots:
       - csstype
       - utf-8-validate
 
-  '@tanstack/react-query-devtools@5.108.7(@tanstack/react-query@5.108.7(@types/react@19.3.3)(react@19.3.1))(@types/react@19.3.3)(react@19.3.1)':
+  '@tanstack/react-query-devtools@5.108.7(@tanstack/react-query@5.108.7(@types/react@19.3.4)(react@19.3.1))(@types/react@19.3.4)(react@19.3.1)':
     dependencies:
       '@tanstack/query-devtools': 5.108.7
-      '@tanstack/react-query': 5.108.7(@types/react@19.3.3)(react@19.3.1)
+      '@tanstack/react-query': 5.108.7(@types/react@19.3.4)(react@19.3.1)
       react: 19.3.1
     optionalDependencies:
-      '@types/react': 19.3.3
+      '@types/react': 19.3.4
 
-  '@tanstack/react-query@5.108.7(@types/react@19.3.3)(react@19.3.1)':
+  '@tanstack/react-query@5.108.7(@types/react@19.3.4)(react@19.3.1)':
     dependencies:
       '@tanstack/query-core': 5.108.7
       react: 19.3.1
     optionalDependencies:
-      '@types/react': 19.3.3
+      '@types/react': 19.3.4
 
   '@tanstack/react-router-devtools@1.167.5(@tanstack/react-router@1.171.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@tanstack/router-core@1.172.0)(csstype@3.2.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
@@ -7666,10 +7666,10 @@ snapshots:
     transitivePeerDependencies:
       - csstype
 
-  '@tanstack/react-router-ssr-query@1.167.3(@tanstack/query-core@5.108.7)(@tanstack/react-query@5.108.7(@types/react@19.3.3)(react@19.3.1))(@tanstack/react-router@1.171.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@tanstack/router-core@1.172.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@tanstack/react-router-ssr-query@1.167.3(@tanstack/query-core@5.108.7)(@tanstack/react-query@5.108.7(@types/react@19.3.4)(react@19.3.1))(@tanstack/react-router@1.171.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@tanstack/router-core@1.172.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@tanstack/query-core': 5.108.7
-      '@tanstack/react-query': 5.108.7(@types/react@19.3.3)(react@19.3.1)
+      '@tanstack/react-query': 5.108.7(@types/react@19.3.4)(react@19.3.1)
       '@tanstack/react-router': 1.171.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@tanstack/router-ssr-query-core': 1.169.3(@tanstack/query-core@5.108.7)(@tanstack/router-core@1.172.0)
       react: 19.3.1
@@ -8026,11 +8026,11 @@ snapshots:
     dependencies:
       undici-types: 8.9.0
 
-  '@types/react-dom@19.3.0(@types/react@19.3.3)':
+  '@types/react-dom@19.3.0(@types/react@19.3.4)':
     dependencies:
-      '@types/react': 19.3.3
+      '@types/react': 19.3.4
 
-  '@types/react@19.3.3':
+  '@types/react@19.3.4':
     dependencies:
       csstype: 3.2.4
 
@@ -9098,9 +9098,9 @@ snapshots:
 
   jose@6.2.18: {}
 
-  jotai@3.1.0(@types/react@19.3.3)(react@19.3.1):
+  jotai@3.1.0(@types/react@19.3.4)(react@19.3.1):
     optionalDependencies:
-      '@types/react': 19.3.3
+      '@types/react': 19.3.4
       react: 19.3.1
 
   js-tokens@4.0.0: {}
@@ -9202,11 +9202,11 @@ snapshots:
     dependencies:
       yallist: 3.1.1
 
-  lucide-react@1.91.0(@types/react@19.3.3)(react@19.3.1):
+  lucide-react@1.91.0(@types/react@19.3.4)(react@19.3.1):
     dependencies:
       react: 19.3.1
     optionalDependencies:
-      '@types/react': 19.3.3
+      '@types/react': 19.3.4
 
   lz-string@1.5.0: {}
 
@@ -9612,13 +9612,13 @@ snapshots:
       iconv-lite: 0.7.3
       unpipe: 1.0.0
 
-  react-day-picker@10.0.3(@types/react@19.3.3)(react@19.3.1):
+  react-day-picker@10.0.3(@types/react@19.3.4)(react@19.3.1):
     dependencies:
       '@date-fns/tz': 1.5.0
       date-fns: 4.4.0
       react: 19.3.1
     optionalDependencies:
-      '@types/react': 19.3.3
+      '@types/react': 19.3.4
 
   react-docgen-typescript@2.4.0(typescript@7.0.2):
     dependencies:
@@ -9646,13 +9646,13 @@ snapshots:
       react: 19.3.1
       scheduler: 0.28.0
 
-  react-dropzone@20.2.2(@types/react@19.3.3)(react@19.3.1):
+  react-dropzone@20.2.3(@types/react@19.3.4)(react@19.3.1):
     dependencies:
       attr-accept: 4.0.1
       file-selector: 5.0.3
       react: 19.3.1
     optionalDependencies:
-      '@types/react': 19.3.3
+      '@types/react': 19.3.4
 
   react-is@17.0.2: {}
 
@@ -9982,7 +9982,7 @@ snapshots:
 
   stdin-discarder@0.2.2: {}
 
-  storybook@11.0.5(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1):
+  storybook@11.0.5(@types/react@19.3.4)(prettier@3.10.1)(react@19.3.1):
     dependencies:
       '@storybook/global': 5.0.0
       '@storybook/icons': 2.2.0(react@19.3.1)
@@ -9990,7 +9990,7 @@ snapshots:
       oxc-parser: 0.155.0
       oxc-resolver: 11.21.2
     optionalDependencies:
-      '@types/react': 19.3.3
+      '@types/react': 19.3.4
       prettier: 3.10.1
     transitivePeerDependencies:
       - react
