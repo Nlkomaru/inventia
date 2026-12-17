@@ -1,0 +1,135 @@
+name: Dependabot auto-merge
+
+# Dependabot の PR を、PR のコミットに対する CI ワークフローがすべて成功したあとに
+# pochimaru-niko App のトークンで squash マージする。
+# App のトークンを使うので .github/workflows を変更する PR もマージでき、
+# マージ後の push で既定ブランチのワークフローも起動する。
+on:
+  workflow_run:
+    workflows:
+      - "Preview"
+    types: [completed]
+
+permissions:
+  actions: read
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: dependabot-auto-merge-${{ github.event.workflow_run.head_sha }}
+  cancel-in-progress: false
+
+jobs:
+  merge:
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      startsWith(github.event.workflow_run.head_branch, 'dependabot/')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create a GitHub App token
+        id: app-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.PERSONAL_MERGE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.PERSONAL_MERGE_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+          permission-workflows: write
+
+      - name: Merge when every CI workflow passed
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MERGE_TOKEN: ${{ steps.app-token.outputs.token }}
+          REPO: ${{ github.repository }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          REQUIRED_WORKFLOWS: "Preview"
+          ALLOW_MAJOR: "true"
+        run: |
+          set -euo pipefail
+
+          pr=$(gh api "repos/$REPO/pulls?state=open&head=${REPO%%/*}:$HEAD_BRANCH" \
+            --jq '[.[] | select(.user.login == "dependabot[bot]")][0].number // empty')
+          if [ -z "$pr" ]; then
+            echo "No open Dependabot PR for $HEAD_BRANCH"
+            exit 0
+          fi
+          pr_sha=$(gh api "repos/$REPO/pulls/$pr" --jq .head.sha)
+          if [ "$pr_sha" != "$HEAD_SHA" ]; then
+            echo "PR #$pr head is $pr_sha, not $HEAD_SHA; a newer run will decide"
+            exit 0
+          fi
+
+          work="$RUNNER_TEMP/auto-merge"
+          mkdir -p "$work"
+          gh api "repos/$REPO/pulls/$pr" > "$work/pr.json"
+          gh api "repos/$REPO/pulls/$pr/commits?per_page=100" > "$work/commits.json"
+          gh api "repos/$REPO/actions/runs?head_sha=$HEAD_SHA&event=pull_request&per_page=100" > "$work/runs.json"
+
+          set +e
+          python3 - "$work" "$REQUIRED_WORKFLOWS" "$ALLOW_MAJOR" <<'PY'
+          import json, os, re, sys
+
+          work, required_raw, allow_major = sys.argv[1:4]
+          pr = json.load(open(os.path.join(work, 'pr.json')))
+          commits = json.load(open(os.path.join(work, 'commits.json')))
+          runs = json.load(open(os.path.join(work, 'runs.json')))['workflow_runs']
+
+          # Skip PRs that carry a commit not authored by Dependabot (manual fixes, App commits, ...).
+          authors = set()
+          for c in commits:
+              login = (c.get('author') or {}).get('login')
+              email = (c.get('commit') or {}).get('author', {}).get('email')
+              authors.add(login or email)
+          allowed_authors = {'dependabot[bot]', '49699333+dependabot[bot]@users.noreply.github.com'}
+          if not authors or not authors <= allowed_authors:
+              print('non-Dependabot commit in PR:', authors)
+              raise SystemExit(0)
+
+          # Majors are only auto-merged in repos where CI really runs tests.
+          title = pr.get('title', '')
+          if allow_major != 'true' and ' group' not in title:
+              m = re.search(r' from v?(\d+)(?:\.(\d+))?(?:\.[0-9A-Za-z.-]+)? to v?(\d+)(?:\.(\d+))?', title)
+              if m:
+                  a_maj, a_min, b_maj, b_min = m.group(1), m.group(2) or '0', m.group(3), m.group(4) or '0'
+                  if a_maj != b_maj or (a_maj == '0' and a_min != b_min):
+                      print('major update, not auto-merged here:', title)
+                      raise SystemExit(0)
+              else:
+                  print('cannot classify version bump:', title)
+                  raise SystemExit(0)
+
+          by_name = {}
+          for r in runs:
+              n = r['name']
+              if n not in by_name or r['created_at'] > by_name[n]['created_at']:
+                  by_name[n] = r
+          required = [x for x in required_raw.split('|') if x]
+          for w in required:
+              r = by_name.get(w)
+              if r is None or r['status'] != 'completed' or r['conclusion'] != 'success':
+                  print('required workflow not green:', w, r and r['status'], r and r['conclusion'])
+                  raise SystemExit(0)
+          successful = [r for r in runs if r['status'] == 'completed' and r['conclusion'] == 'success']
+          if not required and not successful:
+              print('no successful CI workflow for this SHA yet')
+              raise SystemExit(0)
+          bad = [r['name'] for r in runs if r['status'] == 'completed' and r['conclusion'] not in ('success', 'skipped')]
+          if bad:
+              print('failed workflow runs:', bad)
+              raise SystemExit(0)
+          pending = [r['name'] for r in runs if r['status'] != 'completed']
+          if pending:
+              print('workflow runs still in progress:', pending)
+              raise SystemExit(0)
+          print('all CI workflows passed; merging')
+          raise SystemExit(42)
+          PY
+          rc=$?
+          set -e
+          if [ "$rc" -ne 42 ]; then
+            echo "not merging (status $rc)"
+            exit 0
+          fi
+
+          GH_TOKEN="$MERGE_TOKEN" gh pr merge "$pr" --repo "$REPO" --squash --match-head-commit "$HEAD_SHA"
