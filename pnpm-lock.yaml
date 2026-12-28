@@ -32,8 +32,8 @@ importers:
         specifier: ^6.0.0
         version: 6.0.0
       '@fontsource/poppins':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.0
       '@hono/mcp':
         specifier: ^0.4.1
         version: 0.4.1(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(supports-color@10.2.2)(zod@4.6.7))(hono-rate-limiter@0.5.5(hono@5.0.5))(hono@5.0.5)(zod@4.6.7)
@@ -1285,8 +1285,8 @@ packages:
   '@fontsource-variable/playfair-display@6.0.0':
     resolution: {integrity: sha512-lngL5G1lyjewthrOG1JgkeX0L7e8pNyNV0LeZr+AqPdUpm/qr2STBnrkP7mPPAP46CPbg8l2gLYnl5digwx34g==}
 
-  '@fontsource/poppins@5.3.1':
-    resolution: {integrity: sha512-sH7ktN6Hs8VatX6SgvQCVDXk3HonZZNMPhjJT3PaY/4qhzDWKDcqydQG/550sqbjiSLrEqHTsr0EnAT+zcgq/A==}
+  '@fontsource/poppins@6.0.0':
+    resolution: {integrity: sha512-H1aENz9cCd0b5L5S/wFGo7/kyFzX0JpJ4jwjw3xpVstzbIKjnpgZ4oRmVx0ALn57+0OvrHq+0zf4e14ZiCO9TA==}
 
   '@hono/mcp@0.4.1':
     resolution: {integrity: sha512-CabN+Kl0J/mOd2B0zX8Vp091u4J9Ouo9YYNRAvY1X8iS7YouKUdWbJXX0Tjoq76i+RkTyXW6sgigG/pnj/4I5A==}
@@ -6504,7 +6504,7 @@ snapshots:
 
   '@fontsource-variable/playfair-display@6.0.0': {}
 
-  '@fontsource/poppins@5.3.1': {}
+  '@fontsource/poppins@6.0.0': {}
 
   '@hono/mcp@0.4.1(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(supports-color@10.2.2)(zod@4.6.7))(hono-rate-limiter@0.5.5(hono@5.0.5))(hono@5.0.5)(zod@4.6.7)':
     dependencies:
