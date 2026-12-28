@@ -19,7 +19,7 @@
 	"dependencies": {
 		"@base-ui/react": "^1.10.0",
 		"@cfworker/json-schema": "^4.1.9",
-		"@fontsource-variable/noto-sans-jp": "^5.3.2",
+		"@fontsource-variable/noto-sans-jp": "^6.0.0",
 		"@fontsource-variable/playfair-display": "^6.0.0",
 		"@fontsource/poppins": "^5.3.1",
 		"@hono/mcp": "^0.4.1",
