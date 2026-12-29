@@ -24,22 +24,12 @@ import { createApiToken, revokeApiToken } from "../-api/token-api";
 import { apiTokenKeys, apiTokensQueryOptions } from "../-api/token-queries";
 
 const apiBaseUrl = "https://inventia.nikomaru.dev";
-const mcpEndpointUrl = `${apiBaseUrl}/api/mcp`;
 
 const formatDateTime = (value: string): string =>
     formatDisplayDateTime(value) ?? value;
 
 const curlExample = (token: string): string =>
     `curl -H "Authorization: Bearer ${token}" "${apiBaseUrl}/api/items?q=%E7%89%9B%E4%B9%B3"`;
-
-const mcpExample = `{
-  "mcpServers": {
-    "inventia": {
-      "url": "${mcpEndpointUrl}",
-      "headers": { "Authorization": "Bearer <API トークン>" }
-    }
-  }
-}`;
 
 export function TokenSettingsPage() {
     const queryClient = useQueryClient();
@@ -125,8 +115,8 @@ export function TokenSettingsPage() {
             <header>
                 <h1 className="mt-1 text-2xl font-bold">API トークン</h1>
                 <p className="mt-2 text-sm text-muted-foreground">
-                    HTTP API と MCP を外部から呼ぶためのトークンです。Cloudflare
-                    Access を無効にした /api でも、このトークンで認証します。
+                    HTTP API を外部から呼ぶためのトークンです。MCP は OAuth
+                    で認証するため、このトークンでは接続できません。
                 </p>
             </header>
 
@@ -341,17 +331,6 @@ export function TokenSettingsPage() {
                         <pre className="overflow-x-auto rounded-lg bg-muted p-4 text-sm">
                             <code>{curlExample("<API トークン>")}</code>
                         </pre>
-                    </div>
-                    <div className="flex flex-col gap-2">
-                        <h2 className="font-bold">MCP クライアント</h2>
-                        <pre className="overflow-x-auto rounded-lg bg-muted p-4 text-sm">
-                            <code>{mcpExample}</code>
-                        </pre>
-                        <p className="text-sm text-muted-foreground">
-                            Cloudflare Access
-                            のサービス認証を使う場合は、従来どおり 「MCP
-                            エンドポイント」の設定コマンドを使ってください。
-                        </p>
                     </div>
                 </CardContent>
             </Card>

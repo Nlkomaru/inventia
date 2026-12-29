@@ -16,10 +16,14 @@ import { stockInventoryApp, stockItemsApp } from "./http/stock";
 import { storesApp } from "./http/stores";
 import { usageApp } from "./http/usage";
 import { handleMcpRequest } from "./mcp/handler";
+import { mcpOAuth } from "./mcp/oauth";
 
 export const apiApp = new OpenAPIHono<ApiBindings>();
 
-// すべての /api/* はここでトークンを検証する。Cloudflare Access を /api で
+// MCP だけは API トークンではなく OAuth で認証するため、apiTokenAuth より先に登録する
+apiApp.all("/api/mcp", mcpOAuth, handleMcpRequest);
+
+// ほかの /api/* はすべてここでトークンを検証する。Cloudflare Access を /api で
 // 無効にしても、外部からはトークンが無いと何も読めない・書けない
 apiApp.use("/api/*", apiTokenAuth);
 
@@ -54,7 +58,5 @@ apiApp.get(
         url: "/api/openapi",
     }),
 );
-
-apiApp.all("/api/mcp", handleMcpRequest);
 
 export default apiApp;

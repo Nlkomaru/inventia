@@ -38,7 +38,7 @@ TanStack Start forwards `/api/*` to the Hono app in `app/src/api/app.ts`.
 | `/api/health` | Health status and deployment timestamp |
 | `/api/openapi` | OpenAPI 3.1 document |
 | `/api/scalar` | Scalar API reference |
-| `/api/mcp` | Stateless MCP Streamable HTTP endpoint |
+| `/api/mcp` | Stateless MCP Streamable HTTP endpoint (OAuth 2.1) |
 | `/api/stores` | Store master data, favicon images, and the store name index |
 | `/api/prices` | Price observations across every item, newest first |
 | `/api/providers` | External provider master data used as the destination of stock issues |
@@ -46,7 +46,7 @@ TanStack Start forwards `/api/*` to the Hono app in `app/src/api/app.ts`.
 
 ### API の認証
 
-`/api/*` は API トークンで認証します。トークンは設定の「API トークン」
+`/api/mcp` を除く `/api/*` は API トークンで認証します。トークンは設定の「API トークン」
 (`/settings/tokens`) で発行し、値は発行時に一度だけ表示されます。DB には
 SHA-256 のハッシュだけを保存します。
 
@@ -61,9 +61,20 @@ curl -H "Authorization: Bearer inv_…" "https://inventia.nikomaru.dev/api/items
   読めます。ブラウザの `<img>` が画像を表示するための経路で、署名は同じ UTC 日のうちは
   同じ値になり、約 1 週間で失効します。署名があってもアップロードと削除にはトークンが
   必要です。
-- MCP クライアントも同じトークンを `Authorization` ヘッダーへ付けます。
 - 使わなくなったトークンは同じ画面から失効させてください。失効した行は履歴として残ります。
 - Cloudflare Access を `/api` で無効にしても、トークンが無ければデータは読めません・書けません。
+
+### MCP の認証
+
+`/api/mcp` は共有の OAuth 2.1 認可サーバー `https://mcp-auth.nikomaru.dev` が発行した
+アクセストークンだけを受け付け、Service Binding `AUTH_SERVER` の `validateToken` で検証します。
+API トークンでは接続できません。
+
+- 保護リソースのメタデータ（RFC 9728）は `/.well-known/oauth-protected-resource/api/mcp` で
+  公開します。Cloudflare Access では、このパスと `/api/mcp` をログインなしで通してください。
+- スコープは `mcp:read` と `mcp:write` の両方が必要です。
+- トークンがない・無効・期限切れなら `401`、スコープ不足なら `403`、認可サーバーに
+  接続できなければ `503` を返します。
 
 The MCP server exposes these tools through the same services as the HTTP API:
 

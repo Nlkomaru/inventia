@@ -7,7 +7,7 @@ export default defineConfig({
 		compatibilityFlags: [
 			"nodejs_compat",
 		],
-		entrypoint: "@tanstack/react-start/server-entry",
+		entrypoint: "./src/server.ts",
 		previewUrls: true,
 		observability: {
 			enabled: true,
@@ -19,6 +19,9 @@ export default defineConfig({
 			OPENROUTER_WORKSPACE_ID: bindings.text("656c4b87-d2ac-4bbe-b79c-c9d79c735536"),
 			SETTINGS_ENCRYPTION_KEY: bindings.secret(),
 			OPENROUTER_MANAGEMENT_KEY: bindings.secret(),
+			AUTH_SERVER: bindings.worker({
+				worker: "mcp-auth",
+			}),
 			DB: bindings.d1({
 				name: "inventia",
 				id: "c23f315b-0c9e-4e57-9caf-37ba3fb5a47d",
