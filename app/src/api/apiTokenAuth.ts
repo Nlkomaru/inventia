@@ -4,7 +4,7 @@ import { isSignedImageRequest } from "../services/signedImageUrlService";
 import type { ApiBindings } from "./bindings";
 
 /**
- * HTTP API と MCP を API トークンで認証する。
+ * HTTP API を API トークンで認証する。/api/mcp は OAuth で認証するため対象外。
  *
  * Cloudflare Access を /api で無効にしても安全に使えるように、/api/* は
  * Bearer トークンを必須にする。ヘルスチェックと API ドキュメントだけは、

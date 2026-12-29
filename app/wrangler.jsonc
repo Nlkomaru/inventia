@@ -9,7 +9,7 @@
 	"compatibility_flags": [
 		"nodejs_compat"
 	],
-	"main": "@tanstack/react-start/server-entry",
+	"main": "./src/server.ts",
 	"observability": {
 		"enabled": true
 	},
@@ -83,7 +83,7 @@
 	 */
 	"vars": {
 		"OPENROUTER_WORKSPACE_ID": "656c4b87-d2ac-4bbe-b79c-c9d79c735536"
-	}
+	},
 	/**
 	 * Static Assets
 	 * https://developers.cloudflare.com/workers/static-assets/binding/
@@ -93,5 +93,10 @@
 	 * Service Bindings (communicate between multiple Workers)
 	 * https://developers.cloudflare.com/workers/wrangler/configuration/#service-bindings
 	 */
-	// "services": [  {   "binding": "MY_SERVICE",   "service": "my-service"  } ]
+	"services": [
+		{
+			"binding": "AUTH_SERVER",
+			"service": "mcp-auth"
+		}
+	]
 }

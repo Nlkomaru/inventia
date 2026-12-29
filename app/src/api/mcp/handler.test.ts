@@ -5,7 +5,141 @@ import { describe, expect, it } from "vitest";
 import { listMcpToolCalls } from "../../repositories/mcpToolUsageRepository";
 import { createTestAuthHeaders } from "../../test/apiTokenAuth";
 import { apiApp } from "../app";
+import {
+    type McpAuthServer,
+    mcpResourceUrl,
+    protectedResourceMetadata,
+} from "./oauth";
 import { createMcpServer } from "./server";
+
+const validToken = {
+    audience: mcpResourceUrl,
+    expiresAt: Math.floor(Date.now() / 1000) + 3600,
+    scope: ["mcp:read", "mcp:write"],
+};
+
+const envWithAuthServer = (validateToken: McpAuthServer["validateToken"]) => ({
+    ...env,
+    AUTH_SERVER: { validateToken },
+});
+
+const mcpEnv = envWithAuthServer(async (_resource, token) =>
+    token === "test-oauth-token" ? validToken : null,
+);
+
+const listTools = (
+    headers: Record<string, string>,
+    bindings: ReturnType<typeof envWithAuthServer> = mcpEnv,
+) =>
+    apiApp.fetch(
+        new Request(mcpResourceUrl, {
+            method: "POST",
+            headers: {
+                accept: "application/json, text/event-stream",
+                "content-type": "application/json",
+                ...headers,
+            },
+            body: JSON.stringify({
+                jsonrpc: "2.0",
+                id: 1,
+                method: "tools/list",
+                params: {},
+            }),
+        }),
+        bindings,
+    );
+
+describe("MCP OAuth", () => {
+    const metadata =
+        'resource_metadata="https://inventia.nikomaru.dev/.well-known/oauth-protected-resource/api/mcp", scope="mcp:read mcp:write"';
+    const authorization = "Bearer test-oauth-token";
+
+    it("challenges requests without a token", async () => {
+        const response = await listTools({});
+        expect(response.status).toBe(401);
+        expect(response.headers.get("www-authenticate")).toBe(
+            `Bearer ${metadata}`,
+        );
+    });
+
+    it("rejects API tokens, foreign audiences, and expired tokens", async () => {
+        const responses = [
+            await listTools(await createTestAuthHeaders()),
+            await listTools(
+                { authorization },
+                envWithAuthServer(async () => ({
+                    ...validToken,
+                    audience: "https://cho.nikomaru.dev/api/mcp",
+                })),
+            ),
+            await listTools(
+                { authorization },
+                envWithAuthServer(async () => ({
+                    ...validToken,
+                    expiresAt: Math.floor(Date.now() / 1000) - 1,
+                })),
+            ),
+        ];
+        for (const response of responses) {
+            expect(response.status).toBe(401);
+            expect(response.headers.get("www-authenticate")).toBe(
+                `Bearer error="invalid_token", ${metadata}`,
+            );
+        }
+    });
+
+    it("requires both the read and write scopes", async () => {
+        const response = await listTools(
+            { authorization },
+            envWithAuthServer(async () => ({
+                ...validToken,
+                scope: ["mcp:read"],
+            })),
+        );
+        expect(response.status).toBe(403);
+        expect(response.headers.get("www-authenticate")).toBe(
+            `Bearer error="insufficient_scope", ${metadata}`,
+        );
+    });
+
+    it("fails closed when the authorization server is unreachable", async () => {
+        const response = await listTools(
+            { authorization },
+            envWithAuthServer(async () => {
+                throw new Error("unreachable");
+            }),
+        );
+        expect(response.status).toBe(503);
+    });
+
+    it("does not accept OAuth access tokens on the HTTP API", async () => {
+        const response = await apiApp.fetch(
+            new Request("https://inventia.test/api/items", {
+                headers: { authorization },
+            }),
+            mcpEnv,
+        );
+        expect(response.status).toBe(401);
+    });
+
+    it("serves protected resource metadata at both well-known paths only", async () => {
+        const base =
+            "https://inventia.nikomaru.dev/.well-known/oauth-protected-resource";
+        for (const url of [base, `${base}/api/mcp`]) {
+            const response = protectedResourceMetadata(new Request(url));
+            await expect(response?.json()).resolves.toEqual({
+                resource: mcpResourceUrl,
+                authorization_servers: ["https://mcp-auth.nikomaru.dev"],
+                scopes_supported: ["mcp:read", "mcp:write"],
+                bearer_methods_supported: ["header"],
+                resource_name: "Inventia MCP",
+            });
+        }
+        expect(
+            protectedResourceMetadata(new Request(`${base}/other`)),
+        ).toBeNull();
+    });
+});
 
 describe("MCP HTTP handler", () => {
     it("records each tools/call before dispatching it", async () => {
@@ -14,7 +148,7 @@ describe("MCP HTTP handler", () => {
                 method: "POST",
                 headers: {
                     "content-type": "application/json",
-                    ...(await createTestAuthHeaders()),
+                    authorization: "Bearer test-oauth-token",
                 },
                 body: JSON.stringify({
                     jsonrpc: "2.0",
@@ -23,7 +157,7 @@ describe("MCP HTTP handler", () => {
                     params: { name: "get_health", arguments: {} },
                 }),
             }),
-            env,
+            mcpEnv,
         );
 
         expect(response.status).toBe(200);
@@ -45,7 +179,7 @@ describe("MCP HTTP handler", () => {
                     "mcp-method": "server/discover",
                     "mcp-protocol-version": "2026-07-28",
                     "user-agent": "Cloudflare-MCP-Portal",
-                    ...(await createTestAuthHeaders()),
+                    authorization: "Bearer test-oauth-token",
                 },
                 body: JSON.stringify({
                     jsonrpc: "2.0",
@@ -54,7 +188,7 @@ describe("MCP HTTP handler", () => {
                     params: {},
                 }),
             }),
-            env,
+            mcpEnv,
         );
 
         expect(response.status).toBe(400);
@@ -80,7 +214,7 @@ describe("MCP HTTP handler", () => {
                     "content-type": "application/json",
                     "mcp-protocol-version": "2026-07-28",
                     "user-agent": "Cloudflare-MCP-Portal",
-                    ...(await createTestAuthHeaders()),
+                    authorization: "Bearer test-oauth-token",
                 },
                 body: JSON.stringify({
                     jsonrpc: "2.0",
@@ -96,7 +230,7 @@ describe("MCP HTTP handler", () => {
                     },
                 }),
             }),
-            env,
+            mcpEnv,
         );
 
         expect(response.status).toBe(200);
@@ -119,7 +253,7 @@ describe("MCP HTTP handler", () => {
                     accept: "application/json, text/event-stream",
                     "content-type": "application/json",
                     "mcp-protocol-version": "2025-11-25",
-                    ...(await createTestAuthHeaders()),
+                    authorization: "Bearer test-oauth-token",
                 },
                 body: JSON.stringify({
                     jsonrpc: "2.0",
@@ -128,7 +262,7 @@ describe("MCP HTTP handler", () => {
                     params: {},
                 }),
             }),
-            env,
+            mcpEnv,
         );
 
         expect(response.status).toBe(200);
