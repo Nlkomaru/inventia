@@ -26,8 +26,8 @@ importers:
         specifier: ^4.1.9
         version: 4.1.9
       '@fontsource-variable/noto-sans-jp':
-        specifier: ^5.3.2
-        version: 5.3.2
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource-variable/playfair-display':
         specifier: ^6.0.0
         version: 6.0.0
@@ -1279,8 +1279,8 @@ packages:
   '@floating-ui/utils@0.2.13':
     resolution: {integrity: sha512-5dSoJ3TQsGLtUbvINWs/cpQv8VIzMF7s3axJYsYdhE7D8CFVwT60c3RTEuXZVCmwlIp36dqaeBQ5mvy4c0A2jg==}
 
-  '@fontsource-variable/noto-sans-jp@5.3.2':
-    resolution: {integrity: sha512-cTSTDvPrhRmsn1Ks55chkQ364Tem6a0MVrFhgscMPf62CP6+vK27s3mLSZMyB0hwte7HafZ+g1EBtltPZGaJIA==}
+  '@fontsource-variable/noto-sans-jp@6.0.0':
+    resolution: {integrity: sha512-REF7DsBPeqQQQTVAngz/1Bg16+aPirMq9KcZogW1hdYk3tRHJXpSPl3h+xOQmtN7LDmV9hRVfZA1yUQBfwbiuw==}
 
   '@fontsource-variable/playfair-display@6.0.0':
     resolution: {integrity: sha512-lngL5G1lyjewthrOG1JgkeX0L7e8pNyNV0LeZr+AqPdUpm/qr2STBnrkP7mPPAP46CPbg8l2gLYnl5digwx34g==}
@@ -6500,7 +6500,7 @@ snapshots:
 
   '@floating-ui/utils@0.2.13': {}
 
-  '@fontsource-variable/noto-sans-jp@5.3.2': {}
+  '@fontsource-variable/noto-sans-jp@6.0.0': {}
 
   '@fontsource-variable/playfair-display@6.0.0': {}
 
